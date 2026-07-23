@@ -1,0 +1,11 @@
+Model Information:
+* title:	Bsa Cycle
+* source:	https://sketchfab.com/3d-models/bsa-cycle-9b33a764a7d8490aa36245e0309adbdb
+* author:	Chandu merovix (https://sketchfab.com/Shadowtiger)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Bsa Cycle" (https://sketchfab.com/3d-models/bsa-cycle-9b33a764a7d8490aa36245e0309adbdb) by Chandu merovix (https://sketchfab.com/Shadowtiger) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
