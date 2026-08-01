@@ -2,12 +2,24 @@ import { useState, useMemo } from "react";
 import Project_1 from "../assets/habitLeaf.png";
 import Project_2 from "../assets/destinations.png";
 import Project_3 from "../assets/medium.png";
+import Api_Forge from "../assets/Api_Forge";
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("all");
 
   const projects = [
     {
+      id: 2,
+      title: "API Forge",
+      description:
+        "A multi-tenant API management platform for creating, securing, and monitoring APIs with API keys, JWT authentication, schema validation, and analytics.",
+      technologies: ["React + Vite","Redux Toolkit","Node.js","Express","MongoDB"],
+      image: Api_Forge,
+      liveUrl: "https://api-forge-theta.vercel.app/",
+      githubUrl: "https://github.com/mahi-in9/ApiForge",
+      category: "web",
+      featured: true,
+    }, {
       id: 1,
       title: "HabitLeaf",
       description: "A productivity app to manage your habits efficiently.",
@@ -76,11 +88,10 @@ export default function Projects() {
             <button
               key={filter.id}
               onClick={() => setActiveFilter(filter.id)}
-              className={`px-6 py-3 rounded-full font-medium transition-all duration-200 cursor-pointer whitespace-nowrap ${
-                activeFilter === filter.id
+              className={`px-6 py-3 rounded-full font-medium transition-all duration-200 cursor-pointer whitespace-nowrap ${activeFilter === filter.id
                   ? "bg-blue-600 text-white shadow-lg"
                   : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-              }`}
+                }`}
             >
               {filter.label}
             </button>
