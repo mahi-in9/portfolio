@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import Project_1 from "../assets/habitLeaf.png";
 import Project_2 from "../assets/destinations.png";
 import Project_3 from "../assets/medium.png";
-import Api_Forge from "../assets/Api_Forge";
+import Api_Forge from "../assets/Api_Forge.png";
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("all");
