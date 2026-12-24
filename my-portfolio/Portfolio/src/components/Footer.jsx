@@ -1,5 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
-import { MessageCircle, X, Send, Zap, Bot, User } from "lucide-react";
+import Bot from "lucide-react/dist/esm/icons/bot";
+import MessageCircle from "lucide-react/dist/esm/icons/message-circle";
+import Send from "lucide-react/dist/esm/icons/send";
+import User from "lucide-react/dist/esm/icons/user";
+import X from "lucide-react/dist/esm/icons/x";
+import Zap from "lucide-react/dist/esm/icons/zap";
 
 const PortfolioChatBot = () => {
   const [isChatOpen, setIsChatOpen] = useState(false);
