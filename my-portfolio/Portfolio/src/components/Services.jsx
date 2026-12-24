@@ -1,79 +1,103 @@
-export default function Services() {
-  const services = [
-    {
-      icon: "ri-code-s-slash-line",
-      title: "Web Development",
-      description:
-        "Full-stack web applications built with modern technologies like React, Node.js, and cloud platforms.",
-      features: [
-        "Responsive Design",
-        "Performance Optimization",
-        "SEO Friendly",
-        "Cross-browser Compatible",
-      ],
-      color: "from-blue-500 to-blue-600",
-      bgColor: "bg-blue-50 dark:bg-blue-900/20",
-      iconBg: "bg-blue-500",
-    },
-  ];
+import { motion } from "framer-motion";
+import Layers from "lucide-react/dist/esm/icons/layers";
+import Code2 from "lucide-react/dist/esm/icons/code-2";
+import Server from "lucide-react/dist/esm/icons/server";
+import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
+import Tilt3DCard from "./Tilt3DCard";
+import { SERVICES } from "../data/portfolioData";
+
+const iconMap = {
+  layers: Layers,
+  code: Code2,
+  server: Server,
+};
+
+export default function Services({ onSelectService }) {
+  const handleInquire = (subject) => {
+    if (onSelectService) {
+      onSelectService(subject);
+    }
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <section id="services" className="py-20 px-4">
+    <section id="services" className="relative py-24 px-4">
+      <div className="gold-divider h-px w-full max-w-5xl mx-auto mb-20" />
+
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55 }}
+          className="text-center mb-16"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#9a6f25] dark:text-[#d9b26f] mb-3">
             Services
-          </h2>
-          <div className="w-20 h-1 bg-blue-600 mx-auto rounded-full mb-6"></div>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            I offer comprehensive digital solutions to help bring your ideas to
-            life
           </p>
-        </div>
+          <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 dark:text-[#f8f5ef] tracking-tight mb-4">
+            What I{" "}
+            <span className="font-editorial italic font-medium text-gold-gradient">
+              deliver
+            </span>
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+            Thoughtful engineering from interface design to scalable cloud
+            deployments.
+          </p>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className={`${service.bgColor} p-8 rounded-2xl hover:shadow-2xl transition-all duration-300 group border border-gray-100 dark:border-gray-700 hover:scale-105`}
-            >
-              <div className="mb-6">
-                <div
-                  className={`w-16 h-16 flex items-center justify-center rounded-2xl ${service.iconBg} group-hover:scale-110 transition-transform duration-200 mb-4`}
-                >
-                  <i className={`${service.icon} text-2xl text-white`}></i>
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-3">
-                  {service.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {SERVICES.map((service, index) => {
+            const Icon = iconMap[service.iconKey] || Layers;
+            return (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                className="h-full"
+              >
+                <Tilt3DCard maxTilt={7} scale={1.02} className="rounded-3xl h-full">
+                  <div className="group luxury-card rounded-3xl p-7 flex flex-col h-full">
+                    <div className="w-12 h-12 rounded-2xl bg-[#c9a25d]/15 border border-[#c9a25d]/30 text-[#9a6f25] dark:text-[#e5c07b] flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                      <Icon className="w-6 h-6" />
+                    </div>
 
-              <div className="space-y-2">
-                {service.features.map((feature, featureIndex) => (
-                  <div
-                    key={featureIndex}
-                    className="flex items-center space-x-3"
-                  >
-                    <div className="w-2 h-2 bg-gray-400 dark:bg-gray-500 rounded-full"></div>
-                    <span className="text-sm text-gray-600 dark:text-gray-300">
-                      {feature}
-                    </span>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-[#f8f5ef] mb-3">
+                      {service.title}
+                    </h3>
+
+                    <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                      {service.description}
+                    </p>
+
+                    <ul className="space-y-2.5 mb-8">
+                      {service.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-300"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-[#c9a25d] shrink-0" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <button
+                      onClick={() => handleInquire(service.inquirySubject)}
+                      className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#9a6f25] dark:text-[#e5c07b] hover:gap-3 transition-all cursor-pointer"
+                    >
+                      <span>Start a conversation</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
                   </div>
-                ))}
-              </div>
-
-              <div className="mt-6">
-                <button
-                  className={`bg-gradient-to-r ${service.color} text-white px-6 py-2 rounded-full text-sm font-medium hover:shadow-lg transition-all duration-200 cursor-pointer whitespace-nowrap`}
-                >
-                  Learn More
-                </button>
-              </div>
-            </div>
-          ))}
+                </Tilt3DCard>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

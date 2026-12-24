@@ -1,203 +1,123 @@
-import myphoto from "../assets/mahendra.jpg";
-import React, { useRef, useEffect } from "react";
-import { useSpring, animated, to } from "@react-spring/web";
-import { useGesture } from "react-use-gesture";
+import { motion } from "framer-motion";
+import MapPin from "lucide-react/dist/esm/icons/map-pin";
+import Briefcase from "lucide-react/dist/esm/icons/briefcase";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles";
+import Tilt3DCard from "./Tilt3DCard";
+import { PROFILE, STATS } from "../data/portfolioData";
 
-// Clamp helper — prevents extreme tilt angles
-const clamp = (val, min, max) => Math.max(min, Math.min(val, max));
-
-// Calculate rotation relative to the element's own center (not window center)
-const calcRotation = (x, y, rect) => [
-  clamp(-(y - rect.top - rect.height / 2) / 20, -15, 15),
-  clamp((x - rect.left - rect.width / 2) / 20, -15, 15),
-];
+const badgeIcons = [MapPin, Briefcase, Sparkles];
 
 export default function About() {
-  useEffect(() => {
-    const preventDefault = (e) => e.preventDefault();
-    document.addEventListener("gesturestart", preventDefault);
-    document.addEventListener("gesturechange", preventDefault);
-    return () => {
-      document.removeEventListener("gesturestart", preventDefault);
-      document.removeEventListener("gesturechange", preventDefault);
-    };
-  }, []);
-
-  const domTarget = useRef(null);
-
-  const [{ x, y, rotateX, rotateY, rotateZ, zoom, scale }, api] = useSpring(
-    () => ({
-      rotateX: 0,
-      rotateY: 0,
-      rotateZ: 0,
-      scale: 1,
-      zoom: 0,
-      x: 0,
-      y: 0,
-      // ✅ Fix 1: lighter mass, balanced tension — iOS-like smoothness
-      config: { mass: 1, tension: 180, friction: 18 },
-    }),
-  );
-
-  useGesture(
-    {
-      // ✅ Fix 2: scale only slightly on drag, reset cleanly on release
-      onDrag: ({ active, offset: [ox, oy] }) =>
-        api({
-          x: ox,
-          y: oy,
-          rotateX: 0,
-          rotateY: 0,
-          scale: active ? 1.05 : 1,
-        }),
-
-      onPinch: ({ offset: [d, a] }) => api({ zoom: d / 200, rotateZ: a }),
-
-      // ✅ Fix 3: rotation relative to element center, not window center
-      onMove: ({ xy: [px, py], dragging }) => {
-        if (dragging || !domTarget.current) return;
-        const rect = domTarget.current.getBoundingClientRect();
-        const [rX, rY] = calcRotation(px, py, rect);
-        api({ rotateX: rX, rotateY: rY, scale: 1.05 });
-      },
-
-      // ✅ Fix 4: smooth reset on hover leave (not a hard snap)
-      onHover: ({ hovering }) =>
-        api({
-          rotateX: hovering ? rotateX.get() : 0,
-          rotateY: hovering ? rotateY.get() : 0,
-          scale: hovering ? 1.05 : 1,
-        }),
-    },
-    { domTarget, eventOptions: { passive: false } },
-  );
-
-  const stats = [
-    { number: "3+", label: "Projects Built" },
-    { number: "1+", label: "Years of Learning" },
-    { number: "3+", label: "Hackathons Participated" },
-    { number: "5+", label: "Technologies Used" },
-  ];
-
   return (
-    <section id="about" className="py-20 px-4">
+    <section id="about" className="relative py-24 px-4">
+      <div className="gold-divider h-px w-full max-w-5xl mx-auto mb-20" />
+
       <div className="max-w-6xl mx-auto">
-        {/* Section Title */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55 }}
+          className="text-center mb-16"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#9a6f25] dark:text-[#d9b26f] mb-3">
             About Me
+          </p>
+          <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 dark:text-[#f8f5ef] tracking-tight max-w-3xl mx-auto leading-tight">
+            {PROFILE.aboutHeading}
           </h2>
-          <div className="w-20 h-1 bg-blue-600 mx-auto rounded-full" />
+        </motion.div>
+
+        <div className="grid lg:grid-cols-12 gap-12 items-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-7 space-y-6"
+          >
+            {PROFILE.aboutParagraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed"
+              >
+                {paragraph}
+              </p>
+            ))}
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              {PROFILE.badges.map((badge, index) => {
+                const Icon = badgeIcons[index] || Sparkles;
+                return (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full luxury-card text-sm font-medium text-slate-800 dark:text-[#e8e3d8]"
+                  >
+                    <Icon className="w-4 h-4 text-[#9a6f25] dark:text-[#e5c07b]" />
+                    {badge}
+                  </span>
+                );
+              })}
+            </div>
+          </motion.div>
+
+          {/* 3D React Spring Portrait */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-5 flex justify-center"
+          >
+            <Tilt3DCard maxTilt={12} scale={1.03} className="rounded-[2rem]">
+              <div className="relative w-72 h-80 sm:w-80 sm:h-96 rounded-[2rem] p-2.5 luxury-card shadow-2xl">
+                <img
+                  src={PROFILE.photo}
+                  alt={PROFILE.name}
+                  className="w-full h-full object-cover object-top rounded-[1.5rem]"
+                />
+
+                {/* Subtle floating bottom glass plate */}
+                <div
+                  style={{ transform: "translateZ(30px)" }}
+                  className="absolute left-5 right-5 bottom-5 px-4 py-3 rounded-2xl bg-[#0b0b0f]/75 backdrop-blur-md border border-[#e5c07b]/25 text-white flex items-center justify-between"
+                >
+                  <div>
+                    <p className="text-xs font-semibold text-[#f0d59b]">
+                      {PROFILE.shortName} · {PROFILE.nickname}
+                    </p>
+                    <p className="text-[11px] text-slate-300">
+                      Velora · Inven8 Tech
+                    </p>
+                  </div>
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                </div>
+              </div>
+            </Tilt3DCard>
+          </motion.div>
         </div>
 
-        {/* About Content */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-          {/* Text */}
-          <div className="space-y-6">
-            <h3 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white">
-              Aspiring Full Stack Developer
-            </h3>
-            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              I'm a passionate and curious software developer specializing in
-              the MERN stack, with hands-on experience in building real-world
-              web and mobile applications. Though I'm a fresher, I've worked on
-              multiple projects that showcase my ability to design, develop, and
-              deploy scalable and responsive applications.
-            </p>
-            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              My strengths lie in JavaScript, React.js and Firebase. I've also
-              participated in multiple hackathons and take pride in continuously
-              improving my skills, collaborating with teams, and embracing new
-              challenges.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <div className="bg-white dark:bg-gray-800 px-4 py-2 rounded-full shadow-md">
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  📍 Ranchi, India
-                </span>
-              </div>
-              <div className="bg-white dark:bg-gray-800 px-4 py-2 rounded-full shadow-md">
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  💼 Open to Opportunities
-                </span>
-              </div>
-              <div className="bg-white dark:bg-gray-800 px-4 py-2 rounded-full shadow-md">
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  🌐 Remote Friendly
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Spring Image */}
-          <div className="flex justify-center items-center">
-            <animated.div
-              ref={domTarget}
-              style={{
-                // ✅ Fix 5: full perspective + Z-axis in one transform string
-                transform: to(
-                  [x, y, rotateX, rotateY, rotateZ, scale, zoom],
-                  (tx, ty, rx, ry, rz, s, z) =>
-                    `perspective(800px) translateX(${tx}px) translateY(${ty}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s + z})`,
-                ),
-                // ✅ Fix 6: shadow reacts to tilt — premium Apple-style feel
-                boxShadow: to(
-                  [rotateX, rotateY],
-                  (rx, ry) =>
-                    `${-ry * 2}px ${rx * 2}px 40px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.05)`,
-                ),
-                willChange: "transform",
-                cursor: "grab",
-                borderRadius: "1rem",
-                overflow: "hidden",
-                width: "clamp(192px, 30vw, 384px)",
-                height: "clamp(192px, 30vw, 384px)",
-              }}
+        {/* 3D Stat Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+          {STATS.map((stat, index) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.4, delay: index * 0.06 }}
             >
-              {/* ✅ Blur/glass backdrop layer */}
-              <div
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  background:
-                    "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 60%)",
-                  zIndex: 1,
-                  pointerEvents: "none",
-                  borderRadius: "1rem",
-                }}
-              />
-              <img
-                src={myphoto}
-                alt="Mahendra"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  objectPosition: "top",
-                  display: "block",
-                  userSelect: "none",
-                  pointerEvents: "none",
-                }}
-                draggable={false}
-              />
-            </animated.div>
-          </div>
-        </div>
-
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {stats.map((stat, index) => (
-            <div
-              key={index}
-              className="text-center bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300"
-            >
-              <div className="text-3xl md:text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">
-                {stat.number}
-              </div>
-              <div className="text-gray-600 dark:text-gray-300 font-medium">
-                {stat.label}
-              </div>
-            </div>
+              <Tilt3DCard maxTilt={9} scale={1.04} className="rounded-2xl h-full">
+                <div className="luxury-card rounded-2xl p-6 text-center h-full">
+                  <div className="text-3xl sm:text-4xl font-bold text-gold-gradient mb-1.5">
+                    {stat.number}
+                  </div>
+                  <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">
+                    {stat.label}
+                  </div>
+                </div>
+              </Tilt3DCard>
+            </motion.div>
           ))}
         </div>
       </div>

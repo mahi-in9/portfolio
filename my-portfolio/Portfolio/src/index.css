@@ -1,1 +1,98 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #faf8f4;
+    color: #141418;
+    @apply antialiased transition-colors duration-500;
+  }
+
+  .dark body {
+    background-color: #07070a;
+    color: #f4f1ea;
+  }
+
+  ::selection {
+    background-color: rgba(201, 162, 93, 0.28);
+    color: #7a581c;
+  }
+
+  .dark ::selection {
+    background-color: rgba(229, 192, 123, 0.28);
+    color: #f8e6be;
+  }
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.text-gold-gradient {
+  background-image: linear-gradient(120deg, #9a6f25 0%, #c9a25d 45%, #8a621f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-gold-gradient {
+  background-image: linear-gradient(120deg, #f7e7c1 0%, #d9b26f 48%, #a67c37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-luxury-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(154, 111, 37, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(154, 111, 37, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.dark .bg-luxury-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(229, 192, 123, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(229, 192, 123, 0.05) 1px, transparent 1px);
+}
+
+.luxury-card {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(154, 111, 37, 0.16);
+  box-shadow: 0 10px 35px -18px rgba(20, 20, 24, 0.16);
+  backdrop-filter: blur(16px);
+}
+
+.dark .luxury-card {
+  background: rgba(16, 16, 22, 0.78);
+  border: 1px solid rgba(229, 192, 123, 0.16);
+  box-shadow: 0 16px 45px -20px rgba(0, 0, 0, 0.75);
+}
+
+.gold-divider {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 162, 93, 0.55),
+    transparent
+  );
+}

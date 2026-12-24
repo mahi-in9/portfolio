@@ -1,11 +1,12 @@
 const { SitemapStream, streamToPromise } = require("sitemap");
 const { createWriteStream } = require("fs");
 
+// Update hostname to https://drowsy.in once the custom domain is live on Amplify
 const sitemap = new SitemapStream({
-  hostname: "https://my-portfolio-blond-alpha-11.vercel.app",
+  hostname: "https://portfolio-mvmhgf.amplify.app",
 });
 
-// Only one URL because it's a single-page app
+// Single-page app entry URL
 sitemap.write({ url: "/", changefreq: "monthly", priority: 1.0 });
 
 sitemap.end();
